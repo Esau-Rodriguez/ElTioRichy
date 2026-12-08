@@ -43,3 +43,14 @@ section h2 {
 section p {
     margin: 0;
 }
+
+section figure {
+    margin: 16px 0 0;
+}
+
+section figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+}
