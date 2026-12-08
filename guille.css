@@ -1,56 +1,373 @@
+/* Estilos compartidos */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     margin: 0;
-    background-color: #f2f5ef;
-    color: #26382d;
-    font-family: Arial, sans-serif;
+    background: #fff;
+    color: #25354a;
+    font-family: "Segoe UI", Arial, sans-serif;
     line-height: 1.6;
 }
 
-header {
-    padding: 36px 20px;
-    background-color: #20543b;
+a {
+    color: inherit;
+    text-underline-offset: 4px;
+}
+
+a:focus-visible {
+    outline: 3px solid #276bd1;
+    outline-offset: 5px;
+}
+
+/* Página de pasatiempos */
+body:not(.amsterdam) > header {
+    padding: 32px 20px;
+    background: #20543b;
     color: white;
     text-align: center;
 }
 
-header h1 {
-    margin: 0;
-}
-
-header p {
-    margin: 8px 0 0;
-}
-
-main {
-    max-width: 720px;
+body:not(.amsterdam) > main {
+    max-width: 760px;
     margin: 28px auto;
     padding: 0 16px;
 }
 
-section {
-    margin-bottom: 20px;
+body:not(.amsterdam) main section {
+    margin-bottom: 18px;
     padding: 20px;
-    background-color: white;
+    border: 1px solid #d9e3dd;
     border-left: 5px solid #43835c;
-    border-radius: 8px;
+    border-radius: 10px;
 }
 
-section h2 {
-    margin: 0 0 8px;
+body:not(.amsterdam) h2 {
+    margin-top: 0;
     color: #20543b;
 }
 
-section p {
+/* Ámsterdam: colores y estructura */
+.amsterdam {
+    --azul: #162c50;
+    --rojo: #be2941;
+    --amarillo: #ffc653;
+    --linea: #d8dee6;
+}
+
+.pagina {
+    width: min(1120px, 90%);
+    margin: 0 auto;
+}
+
+.avance {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 10;
+    height: 5px;
+    background: linear-gradient(90deg, #1948ae, #c52946 65%, #ffc653);
+    transform: scaleX(0);
+    transform-origin: left;
+    pointer-events: none;
+}
+
+/* Navegación */
+.barra,
+.amsterdam footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 20px 0;
+}
+
+.barra {
+    border-bottom: 2px solid var(--azul);
+}
+
+.marca,
+.barra nav {
+    display: flex;
+    align-items: center;
+}
+
+.marca {
+    gap: 10px;
+    color: var(--azul);
+    font-size: 1.2rem;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.cruces {
+    padding: 0 9px 3px;
+    background: var(--rojo);
+    color: white;
+    font-size: 1.55rem;
+    line-height: 1.2;
+    letter-spacing: 2px;
+}
+
+.barra nav {
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.barra nav a {
+    color: var(--azul);
+    font-weight: 650;
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+}
+
+.barra nav a:hover {
+    color: var(--rojo);
+    border-bottom-color: var(--rojo);
+}
+
+/* Portada */
+.portada {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+    gap: clamp(36px, 6vw, 82px);
+    padding: clamp(44px, 7vw, 88px) 0;
+}
+
+.ubicacion {
+    margin: 0 0 16px;
+    color: var(--rojo);
+    font-size: 0.85rem;
+    font-weight: 800;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+}
+
+.portada h1 {
     margin: 0;
+    color: var(--azul);
+    font-family: Georgia, serif;
+    font-size: clamp(5rem, 9vw, 8rem);
+    line-height: 0.88;
+    letter-spacing: -0.075em;
+    text-shadow: 3px 3px #dce6ff;
 }
 
-section figure {
-    margin: 16px 0 0;
+.portada h1 span {
+    display: block;
+    color: var(--rojo);
+    font-style: italic;
+    text-shadow: 3px 3px #ffd58a;
 }
 
-section figure img {
+.introduccion {
+    max-width: 47ch;
+    margin: 28px 0;
+    font-size: 1.1rem;
+}
+
+.boton {
+    display: inline-flex;
+    align-items: center;
+    gap: 22px;
+    padding: 12px 20px;
+    background: var(--azul);
+    color: white;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 5px 5px var(--amarillo);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.boton:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 7px 7px var(--amarillo);
+}
+
+.boton:active {
+    transform: translate(3px, 3px);
+    box-shadow: 2px 2px var(--amarillo);
+}
+
+/* Fotografía con marco de postal y lupa */
+.postal {
+    min-width: 0;
+    margin: 0 8px;
+    padding: 11px;
+    background: repeating-linear-gradient(
+        135deg,
+        #203c79 0 13px,
+        white 13px 25px,
+        #ca3343 25px 38px,
+        white 38px 50px
+    );
+    box-shadow: 9px 10px var(--azul);
+}
+
+.ventana-foto {
+    overflow: hidden;
+    background: var(--azul);
+}
+
+.ventana-foto img {
     display: block;
     width: 100%;
     height: auto;
-    border-radius: 8px;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    transform-origin: var(--foco-x, 50%) var(--foco-y, 50%);
+    transition: transform 0.35s ease;
+}
+
+.postal figcaption {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    padding: 10px 12px;
+    background: white;
+    color: var(--azul);
+    font-size: 0.82rem;
+}
+
+/* Lugares para visitar */
+.lugares {
+    padding: 36px 0 60px;
+    border-top: 2px solid var(--azul);
+    scroll-margin-top: 18px;
+}
+
+.lugares h2 {
+    margin: 0 0 28px;
+    color: var(--azul);
+    font-family: Georgia, serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    line-height: 1.1;
+    letter-spacing: -0.04em;
+}
+
+.tarjetas {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.tarjeta {
+    padding: 24px;
+    border: 1px solid var(--linea);
+    border-top: 6px solid var(--acento);
+    border-radius: 0 0 14px 14px;
+    background: linear-gradient(155deg, var(--tinte), white 70%);
+    transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.canales {
+    --acento: #245989;
+    --tinte: #e5f3ff;
+}
+
+.museo {
+    --acento: #ad2942;
+    --tinte: #fff0ea;
+}
+
+.parque {
+    --acento: #24674c;
+    --tinte: #e7f5e9;
+}
+
+.tarjeta h3 {
+    margin: 0 0 12px;
+    color: var(--acento);
+    font-size: 1.5rem;
+}
+
+.tarjeta p {
+    margin: 0;
+}
+
+.tarjeta.visible {
+    animation: entrada 0.55s ease-out var(--demora, 0ms) backwards;
+}
+
+@keyframes entrada {
+    from {
+        opacity: 0;
+        translate: 0 24px;
+    }
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .ventana-foto:hover {
+        cursor: zoom-in;
+    }
+
+    .ventana-foto:hover img {
+        transform: scale(1.65);
+    }
+
+    .tarjeta:hover {
+        transform: translateY(-6px) rotate(-1deg);
+        box-shadow: 6px 7px var(--acento);
+    }
+}
+
+.amsterdam footer {
+    border-top: 1px solid var(--linea);
+    font-size: 0.9rem;
+}
+
+/* Celulares */
+@media (max-width: 720px) {
+    .portada,
+    .tarjetas {
+        grid-template-columns: 1fr;
+    }
+
+    .portada h1 {
+        font-size: clamp(3rem, 12vw, 5rem);
+    }
+
+    .portada h1 span {
+        display: inline;
+    }
+
+    .postal {
+        margin: 0 5px 0 0;
+        box-shadow: 5px 5px var(--azul);
+    }
+}
+
+/* Preferencia del dispositivo para reducir movimiento */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .tarjeta.visible {
+        animation: none;
+    }
+
+    .tarjeta,
+    .boton,
+    .ventana-foto img {
+        transition: none;
+    }
+
+    .tarjeta:hover,
+    .ventana-foto:hover img,
+    .boton:hover,
+    .boton:active {
+        transform: none;
+    }
 }

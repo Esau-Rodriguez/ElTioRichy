@@ -1,38 +1,152 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <link rel="stylesheet" href="guille.css">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Huauchinango, Puebla</title>
+    <title>Ámsterdam | Entre canales y bicicletas</title>
+    <link rel="stylesheet" href="guille.css">
 </head>
-<body>
-    <header>
-        <h1>Huauchinango, Puebla</h1>
-        <p>Un Pueblo Mágico en la Sierra Norte de Puebla.</p>
-    </header>
 
-    <main>
-        <section>
-            <h2>Tenango de las Flores</h2>
-            <p>En esta comunidad se encuentra el Mercado de las Flores,
-               donde los productores de la región venden plantas de ornato.</p>
-        </section>
+<body class="amsterdam" id="inicio">
+    <div class="avance" aria-hidden="true"></div>
 
-        <section>
-            <h2>La presa de Necaxa</h2>
-            <p>Desde los alrededores de la presa se pueden apreciar el agua
-               y las laderas verdes de la sierra.</p>
-               <figure class="foto-presa">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/4/4b/NECAXA.JPG"
-                        alt="Vista del río Necaxa en Puebla">
+    <div class="pagina">
+        <header class="barra">
+            <a class="marca" href="#inicio" aria-label="Ámsterdam, inicio">
+                <span class="cruces" aria-hidden="true">×××</span>
+                Ámsterdam
+            </a>
+
+            <nav aria-label="Navegación principal">
+                <a href="#lugares">Qué visitar</a>
+                <a href="pasatiempos_guille.html">Mis pasatiempos</a>
+            </nav>
+        </header>
+
+        <main>
+            <section class="portada" aria-labelledby="titulo">
+                <div>
+                    <p class="ubicacion">Países Bajos</p>
+                    <h1 id="titulo">Ámster<span>dam.</span></h1>
+
+                    <p class="introduccion">
+                        De día, las bicicletas cruzan los puentes. De noche,
+                        las ventanas encendidas dibujan otra ciudad sobre el agua.
+                        Ámsterdam se disfruta a dos ritmos: pedaleando por sus
+                        calles o caminando despacio junto a sus canales.
+                    </p>
+
+                    <a class="boton" href="#lugares">
+                        Explorar la ciudad <span aria-hidden="true">↓</span>
+                    </a>
+                </div>
+
+                <figure class="postal">
+                    <div class="ventana-foto">
+                        <img
+                            src="https://upload.wikimedia.org/wikipedia/commons/2/2b/Amsterdam_Canal.png"
+                            alt="Vista nocturna de un canal de Ámsterdam"
+                            width="900"
+                            height="1195"
+                        >
+                    </div>
+
                     <figcaption>
-                    Río Necaxa, Puebla. Foto de Rafael Villarreal,
-                    <a href="https://commons.wikimedia.org/wiki/File:NECAXA.JPG">Wikimedia Commons</a>.
+                        <strong>Ámsterdam de noche</strong>
+                        <a href="https://commons.wikimedia.org/wiki/File:Amsterdam_Canal.png">
+                            Foto de Supertrouper33
+                        </a>
                     </figcaption>
                 </figure>
-                <a href="pasatiempos_guille.html">Ver mis pasatiempos</a>
-        </section>
-    </main>
+            </section>
+
+            <section class="lugares" id="lugares" aria-labelledby="titulo-lugares">
+                <h2 id="titulo-lugares">Tres paradas en la ciudad</h2>
+
+                <div class="tarjetas">
+                    <article class="tarjeta canales">
+                        <h3>Los canales</h3>
+                        <p>
+                            Camina por el Herengracht y detente en uno de sus
+                            puentes. Desde ahí puedes comparar los remates de las
+                            casas y ver cómo sus reflejos se deshacen al pasar un barco.
+                        </p>
+                    </article>
+
+                    <article class="tarjeta museo">
+                        <h3>Rijksmuseum</h3>
+                        <p>
+                            Frente a <em>La ronda de noche</em>, de Rembrandt,
+                            prueba seguir la luz: primero atrae la mirada hacia
+                            unas figuras y después revela pequeños detalles al fondo.
+                        </p>
+                    </article>
+
+                    <article class="tarjeta parque">
+                        <h3>Vondelpark</h3>
+                        <p>
+                            Después de recorrer las calles del centro, cambia los
+                            adoquines por los senderos del parque. Puedes explorarlo
+                            en bicicleta o sentarte junto a uno de sus estanques.
+                        </p>
+                    </article>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <span>Guillermo · Ámsterdam</span>
+            <a href="#inicio">Volver arriba ↑</a>
+        </footer>
+    </div>
+
+    <script>
+        // La barra superior indica cuánto has recorrido de la página.
+        const barraAvance = document.querySelector(".avance");
+
+        function actualizarAvance() {
+            const recorrido = document.documentElement.scrollHeight - window.innerHeight;
+            const proporcion = recorrido > 0 ? window.scrollY / recorrido : 0;
+            const avance = Math.max(0, Math.min(1, proporcion));
+
+            barraAvance.style.transform = `scaleX(${avance})`;
+        }
+
+        window.addEventListener("scroll", actualizarAvance, { passive: true });
+        window.addEventListener("resize", actualizarAvance);
+        window.addEventListener("load", actualizarAvance);
+        actualizarAvance();
+
+        // La lupa acerca la parte de la foto que señalas con el mouse.
+        const ventanaFoto = document.querySelector(".ventana-foto");
+
+        ventanaFoto.addEventListener("pointermove", function (evento) {
+            if (evento.pointerType !== "mouse") return;
+
+            const marco = ventanaFoto.getBoundingClientRect();
+            const x = (evento.clientX - marco.left) / marco.width * 100;
+            const y = (evento.clientY - marco.top) / marco.height * 100;
+
+            ventanaFoto.style.setProperty("--foco-x", `${x}%`);
+            ventanaFoto.style.setProperty("--foco-y", `${y}%`);
+        });
+
+        // Cada tarjeta aparece una sola vez al entrar en la pantalla.
+        if ("IntersectionObserver" in window) {
+            const observador = new IntersectionObserver(function (entradas) {
+                entradas.forEach(function (entrada) {
+                    if (entrada.isIntersecting) {
+                        entrada.target.classList.add("visible");
+                        observador.unobserve(entrada.target);
+                    }
+                });
+            }, { threshold: 0.15 });
+
+            document.querySelectorAll(".tarjeta").forEach(function (tarjeta, indice) {
+                tarjeta.style.setProperty("--demora", `${indice * 80}ms`);
+                observador.observe(tarjeta);
+            });
+        }
+    </script>
 </body>
 </html>
