@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pasatiempos</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            min-width: 320px;
+            margin: 0;
+            padding: 40px 20px;
+            background: #f5f1e8;
+            color: #302d28;
+            font-family: Arial, sans-serif;
+        }
+
+        h1 {
+            margin: 0 0 28px;
+            text-align: center;
+            font-size: clamp(2rem, 6vw, 3.5rem);
+        }
+
+        .contenedor {
+            width: min(900px, 100%);
+            margin: 0 auto;
+        }
+
+        .pasatiempos {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .pasatiempos li {
+            min-height: 130px;
+            display: grid;
+            place-items: center;
+            padding: 20px;
+            border-radius: 10px;
+            background: #fffdf8;
+            font-size: 1.15rem;
+            font-weight: 700;
+            text-align: center;
+            box-shadow: 0 6px 18px rgba(48, 45, 40, 0.18);
+        }
+
+        @media (max-width: 700px) {
+            .pasatiempos {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 420px) {
+            .pasatiempos {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>Mis pasatiempos</h1>
+        <div class="contenedor">
+            <ul class="pasatiempos">
+                <li>Aprender matemáticas</li>
+                <li>Jugar videojuegos</li>
+                <li>Tomar café</li>
+                <li>Programar</li>
+                <li>Resolver problemas matemáticos</li>
+                <li>Aprender cosas nuevas</li>
+            </ul>
+        </div>
+    </main>
+</body>
+</html>
