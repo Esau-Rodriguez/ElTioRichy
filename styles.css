@@ -1,0 +1,251 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+  font-family: "DM Sans", sans-serif;
+  color: #17231e;
+  background: #f7f8f4;
+  font-synthesis: none;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 10% 12%, rgba(201, 223, 208, .32), transparent 30%),
+    radial-gradient(ellipse at 92% 84%, rgba(238, 220, 202, .32), transparent 32%),
+    #f7f8f4;
+}
+
+a {
+  color: inherit;
+}
+
+.page {
+  width: min(1120px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 26px 0;
+  border-bottom: 1px solid rgba(23, 35, 30, .09);
+}
+
+.brand {
+  font-family: "Manrope", sans-serif;
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -.08em;
+  text-decoration: none;
+}
+
+.brand span,
+.intro h1 span,
+.button > span {
+  color: #5e9271;
+}
+
+.header-note,
+.site-footer {
+  color: #75817b;
+  font-size: .82rem;
+}
+
+.intro {
+  max-width: 650px;
+  margin: 76px auto 48px;
+  text-align: center;
+}
+
+.eyebrow,
+.role {
+  color: #5e9271;
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.intro h1 {
+  margin: 0 0 18px;
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(2.5rem, 6vw, 4.4rem);
+  font-weight: 800;
+  letter-spacing: -.075em;
+  line-height: 1.05;
+}
+
+.intro-copy {
+  max-width: 445px;
+  margin: 0 auto;
+  color: #75817b;
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  margin-bottom: 74px;
+}
+
+.profile-card {
+  display: flex;
+  min-height: 390px;
+  flex-direction: column;
+  padding: 24px;
+  border: 1px solid #e8ebe5;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, .88);
+  box-shadow: 0 14px 40px rgba(34, 55, 42, .045);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.profile-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 46px rgba(34, 55, 42, .1);
+}
+
+.card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #a4ada7;
+  font-size: .75rem;
+  font-weight: 700;
+}
+
+.sparkle {
+  display: grid;
+  width: 35px;
+  height: 35px;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 1rem;
+}
+
+.card-blue .sparkle,
+.avatar-blue {
+  background: #e5eef4;
+  color: #547a91;
+}
+
+.card-peach .sparkle,
+.avatar-peach {
+  background: #f8e9df;
+  color: #a66c4e;
+}
+
+.card-green .sparkle,
+.avatar-green {
+  background: #e4eee5;
+  color: #5c8666;
+}
+
+.avatar {
+  display: grid;
+  width: 76px;
+  height: 76px;
+  margin: 25px 0 20px;
+  place-items: center;
+  border-radius: 24px;
+  font-family: "Manrope", sans-serif;
+  font-size: .8rem;
+  font-weight: 800;
+  letter-spacing: .03em;
+}
+
+.role {
+  margin: 0 0 8px;
+  color: #8a958e;
+  font-size: .62rem;
+}
+
+.profile-card h2 {
+  margin: 0 0 10px;
+  font-family: "Manrope", sans-serif;
+  font-size: 1.45rem;
+  letter-spacing: -.045em;
+}
+
+.description {
+  margin: 0 0 24px;
+  color: #75817b;
+  font-size: .9rem;
+  line-height: 1.6;
+}
+
+.button {
+  display: flex;
+  min-height: 46px;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  padding: 0 16px;
+  border: 1px solid #e6eae4;
+  border-radius: 11px;
+  background: #fff;
+  font-size: .84rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background .2s ease, border-color .2s ease;
+}
+
+.button:hover {
+  border-color: #5e9271;
+  background: #f1f7f1;
+}
+
+.button > span {
+  font-size: 1.1rem;
+}
+
+.site-footer {
+  display: flex;
+  justify-content: space-between;
+  padding: 20px 0 28px;
+  border-top: 1px solid rgba(23, 35, 30, .09);
+}
+
+@media (max-width: 760px) {
+  .intro {
+    margin-top: 58px;
+  }
+
+  .team-grid {
+    grid-template-columns: 1fr;
+    max-width: 460px;
+    margin-right: auto;
+    margin-left: auto;
+  }
+
+  .profile-card {
+    min-height: 360px;
+  }
+}
+
+@media (max-width: 480px) {
+  .page {
+    width: min(100% - 32px, 420px);
+  }
+
+  .intro {
+    margin: 48px auto 36px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: .01ms !important;
+  }
+}
